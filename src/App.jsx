@@ -6,6 +6,10 @@ import HomePage from './pages/HomePage';
 import SearchPage from './pages/SearchPage';
 import ProductDetailsPage from './pages/ProductDetailsPage';
 import LocationsPage from './pages/LocationsPage';
+import MinistryPage from './pages/MinistryPage';
+import DepartmentPage from './pages/DepartmentPage';
+import NationalPortalPage from './pages/NationalPortalPage';
+import PrivacyPolicyPage from './pages/PrivacyPolicyPage';
 import Footer from './components/Footer';
 
 function App() {
@@ -20,6 +24,10 @@ function App() {
             <Route path="/search" element={<SearchPage />} />
             <Route path="/product/:id" element={<ProductDetailsPage />} />
             <Route path="/locations" element={<LocationsPage />} />
+            <Route path="/ministry" element={<MinistryPage />} />
+            <Route path="/department" element={<DepartmentPage />} />
+            <Route path="/national-portal" element={<NationalPortalPage />} />
+            <Route path="/privacy-policy" element={<PrivacyPolicyPage />} />
           </Routes>
         </main>
         <Footer />

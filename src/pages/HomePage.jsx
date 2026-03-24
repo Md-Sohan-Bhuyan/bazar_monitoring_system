@@ -113,55 +113,62 @@ const HomePage = () => {
         }
       `}} />
 
-      {/* Hero Section - Official Standard Format */}
-      <div className="bg-white border border-slate-200 shadow-sm rounded-lg overflow-hidden">
-        <div className="grid grid-cols-1 lg:grid-cols-2">
-          <div className="p-8 lg:p-12 flex flex-col justify-center border-b lg:border-b-0 lg:border-r border-slate-200">
-            <div className="inline-flex items-center px-3 py-1 rounded-full bg-slate-100 text-slate-600 border border-slate-200 text-xs font-semibold uppercase tracking-wider mb-6 w-fit">
-              জাতীয় ভোক্তা-অধিকার সংরক্ষণ অধিদপ্তর
-            </div>
-            <h1 className="text-4xl md:text-5xl font-extrabold text-neutral leading-tight mb-6">
-              সঠিক দামে পণ্য <br/>
-              <span className="text-primary">কিনুন নিশ্চিন্তে</span>
-            </h1>
-            <p className="text-lg text-slate-600 leading-relaxed mb-8">
-              সরকারি মূল্য তালিকা দেখুন, আপনার এলাকার বাজারের বর্তমান দাম যাচাই করুন এবং অসঙ্গতি পেলে তাৎক্ষণিক অভিযোগ করুন।
-            </p>
-            <div className="flex flex-col sm:flex-row gap-4">
-              <Link to="/search" className="btn btn-primary text-white border-none shadow-sm hover:bg-primary/90 text-base font-semibold px-8 hover-lift">
-                <FaSearch className="mr-2" /> মূল্য যাচাই করুন
-              </Link>
-              <Link to="/locations" className="btn bg-white text-slate-700 border border-slate-300 hover:bg-slate-50 text-base font-semibold px-8 hover-lift">
-                <FaMapMarkerAlt className="mr-2 text-primary" /> বাজার সমূহ
-              </Link>
-            </div>
+      {/* Hero Section - bangladesh.gov.bd Style */}
+      <div className="bg-primary relative overflow-hidden text-white rounded-t-xl border-b-4 border-error shadow-md">
+        {/* Subtle patterned background */}
+        <div className="absolute inset-0 opacity-10" style={{ backgroundImage: 'radial-gradient(circle, #ffffff 1.5px, transparent 1.5px)', backgroundSize: '20px 20px' }}></div>
+        
+        <div className="relative z-10 px-4 py-16 md:py-24 text-center max-w-4xl mx-auto">
+          {/* Using the official generated logo emblem */}
+          <div className="w-24 h-24 mx-auto mb-6 bg-white rounded-full flex items-center justify-center shadow-lg border-2 border-primary/20 p-2 overflow-hidden">
+            <img src="/logo.png" alt="Official Government Emblem" className="w-full h-full object-contain" />
           </div>
+          <h1 className="text-3xl md:text-5xl font-extrabold mb-4 drop-shadow-md">বাজার মনিটরিং সিস্টেম</h1>
+          <p className="text-lg md:text-xl text-white/90 font-medium mb-12 drop-shadow">নিত্যপ্রয়োজনীয় দ্রব্যের সঠিক ও ন্যায্য মূল্য নিশ্চিতকরণে গণপ্রজাতন্ত্রী বাংলাদেশ সরকার</p>
           
-          <div className="bg-slate-50 p-8 lg:p-12 flex items-center justify-center relative">
-             <div className="absolute top-0 right-0 w-full h-full opacity-5 pointer-events-none" style={{ backgroundImage: 'radial-gradient(circle, #006a4e 1px, transparent 1px)', backgroundSize: '24px 24px' }}></div>
-             <div className="official-card p-8 shadow-lg max-w-sm w-full relative z-10">
-                <div className="flex flex-col items-center text-center space-y-4">
-                  <div className="w-20 h-20 bg-primary/10 rounded-full flex items-center justify-center mb-2">
-                    <FaShieldAlt className="text-5xl text-primary drop-shadow-sm" />
-                  </div>
-                  <h3 className="text-2xl font-bold text-neutral">স্বচ্ছ বাজার ব্যবস্থা</h3>
-                  <div className="w-12 h-1 bg-secondary mx-auto mb-2"></div>
-                  <p className="text-slate-600 font-medium">সঠিক মূল্যে পণ্য ক্রয় বিক্রয় নিশ্চিতকরণ</p>
-                  
-                  <div className="w-full bg-slate-100 p-4 rounded-md mt-4 text-left border border-slate-200">
-                    <div className="flex justify-between items-center mb-2">
-                       <span className="text-xs font-bold text-slate-500 uppercase">বাজার মনিটরিং স্ট্যাটাস</span>
-                       <span className="text-xs font-bold text-success">সক্রিয়</span>
-                    </div>
-                    <div className="w-full bg-slate-200 rounded-full h-2 mb-1 overflow-hidden">
-                      <div className="bg-primary h-2 rounded-full" style={{ width: '85%' }}></div>
-                    </div>
-                    <p className="text-[10px] text-slate-500 text-right">আপডেট: ৩ মিনিট আগে</p>
-                  </div>
-                </div>
-             </div>
+          {/* Big Centered Search Bar */}
+          <div className="max-w-3xl mx-auto flex shadow-2xl rounded-lg overflow-hidden border-2 border-white/20 focus-within:border-white transition-colors bg-white">
+            <input 
+              type="text" 
+              placeholder="পণ্যের নাম, বাজার, বা লোকালয় লিখে খুঁজুন..." 
+              className="flex-grow px-4 md:px-6 py-4 text-slate-800 focus:outline-none text-base md:text-lg w-full"
+            />
+            <Link to="/search" className="bg-error hover:bg-red-600 transition-colors px-6 md:px-10 py-4 flex items-center justify-center font-bold text-base md:text-lg whitespace-nowrap shadow-inner">
+              <FaSearch className="mr-2" /> খুঁজুন
+            </Link>
           </div>
         </div>
+      </div>
+
+      {/* Quick Services Grid - Standard National Portal Feature */}
+      <div className="grid grid-cols-2 md:grid-cols-4 gap-2 md:gap-4 lg:-mt-8 px-4 lg:px-8 relative z-20">
+        <Link to="/search" className="bg-white hover:bg-slate-50 border-t-4 border-t-primary p-6 flex flex-col items-center justify-center text-center shadow-lg group transition-all rounded-b">
+          <div className="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mb-4 group-hover:bg-primary group-hover:text-white transition-all shadow-sm">
+            <FaSearch className="text-2xl text-primary group-hover:text-white" />
+          </div>
+          <span className="font-bold text-slate-700">মূল্য যাচাই</span>
+        </Link>
+        
+        <Link to="/locations" className="bg-white hover:bg-slate-50 border-t-4 border-t-secondary p-6 flex flex-col items-center justify-center text-center shadow-lg group transition-all rounded-b">
+          <div className="w-16 h-16 bg-secondary/10 rounded-full flex items-center justify-center mb-4 group-hover:bg-secondary group-hover:text-white transition-all shadow-sm">
+            <FaMapMarkerAlt className="text-2xl text-secondary group-hover:text-white" />
+          </div>
+          <span className="font-bold text-slate-700">বাজার সমূহ</span>
+        </Link>
+        
+        <Link to="/department" className="bg-white hover:bg-slate-50 border-t-4 border-t-error p-6 flex flex-col items-center justify-center text-center shadow-lg group transition-all rounded-b">
+          <div className="w-16 h-16 bg-error/10 rounded-full flex items-center justify-center mb-4 group-hover:bg-error group-hover:text-white transition-all shadow-sm">
+            <FaShieldAlt className="text-2xl text-error group-hover:text-white" />
+          </div>
+          <span className="font-bold text-slate-700">অভিযোগ করুন</span>
+        </Link>
+        
+        <Link to="/ministry" className="bg-white hover:bg-slate-50 border-t-4 border-t-amber-500 p-6 flex flex-col items-center justify-center text-center shadow-lg group transition-all rounded-b">
+          <div className="w-16 h-16 bg-amber-500/10 rounded-full flex items-center justify-center mb-4 group-hover:bg-amber-500 group-hover:text-white transition-all shadow-sm">
+            <FaStore className="text-2xl text-amber-500 group-hover:text-white" />
+          </div>
+          <span className="font-bold text-slate-700">বাণিজ্য মন্ত্রণালয়</span>
+        </Link>
       </div>
 
       {/* Stats Section */}

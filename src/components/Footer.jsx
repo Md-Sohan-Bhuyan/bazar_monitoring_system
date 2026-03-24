@@ -1,5 +1,6 @@
 // components/Footer.jsx
 import React from 'react';
+import { Link } from 'react-router-dom';
 import { FaFacebook, FaTwitter, FaYoutube, FaMapMarkerAlt, FaEnvelope, FaPhoneAlt } from 'react-icons/fa';
 
 const Footer = () => {
@@ -26,14 +27,26 @@ const Footer = () => {
               গুরুত্বপূর্ণ লিংক
             </h3>
             <ul className="space-y-3">
-              {['মন্ত্রণালয় এর ওয়েবসাইট', 'ভোক্তা অধিকার সংরক্ষণ', 'জাতীয় তথ্য বাতায়ন', 'গোপনীয়তা নীতি'].map((link, idx) => (
-                <li key={idx}>
-                  <a href="#" className="flex items-center space-x-2 text-sm text-slate-400 hover:text-white transition-colors">
-                    <span className="text-primary text-xs">▶</span>
-                    <span>{link}</span>
-                  </a>
+                <li>
+                  <Link to="/ministry" className="flex items-center space-x-2 text-sm text-slate-400 hover:text-white transition-colors">
+                    <span className="text-primary text-xs">▶</span><span>মন্ত্রণালয় এর ওয়েবসাইট</span>
+                  </Link>
                 </li>
-              ))}
+                <li>
+                  <Link to="/department" className="flex items-center space-x-2 text-sm text-slate-400 hover:text-white transition-colors">
+                    <span className="text-primary text-xs">▶</span><span>ভোক্তা অধিকার সংরক্ষণ</span>
+                  </Link>
+                </li>
+                <li>
+                  <Link to="/national-portal" className="flex items-center space-x-2 text-sm text-slate-400 hover:text-white transition-colors">
+                    <span className="text-primary text-xs">▶</span><span>জাতীয় তথ্য বাতায়ন</span>
+                  </Link>
+                </li>
+                <li>
+                  <Link to="/privacy-policy" className="flex items-center space-x-2 text-sm text-slate-400 hover:text-white transition-colors">
+                    <span className="text-primary text-xs">▶</span><span>গোপনীয়তা নীতি</span>
+                  </Link>
+                </li>
             </ul>
           </div>
 

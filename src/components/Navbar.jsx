@@ -21,8 +21,8 @@ const Navbar = () => {
         <div className="container mx-auto px-4 lg:px-8 flex justify-between items-center text-xs sm:text-sm">
           <span>গণপ্রজাতন্ত্রী বাংলাদেশ সরকার</span>
           <div className="flex space-x-4">
-            <a href="#" className="hover:underline">মন্ত্রণালয়</a>
-            <a href="#" className="hover:underline">অধিদপ্তর</a>
+            <Link to="/ministry" className="hover:underline">মন্ত্রণালয়</Link>
+            <Link to="/department" className="hover:underline">অধিদপ্তর</Link>
           </div>
         </div>
       </div>
@@ -33,9 +33,7 @@ const Navbar = () => {
           <div className="flex justify-between items-center h-20">
             {/* Logo */}
             <Link to="/" className="flex items-center space-x-3 group text-neutral">
-              <div className="w-12 h-12 rounded bg-primary text-white flex items-center justify-center shadow-sm">
-                <span className="font-bold text-2xl">বি</span>
-              </div>
+              <img src="/logo.png" alt="Bazar Monitor Logo" className="w-12 h-12 md:w-14 md:h-14 object-contain drop-shadow-sm" />
               <div className="flex flex-col">
                 <span className="font-bold text-xl md:text-2xl text-primary tracking-tight">বাজার মনিটর</span>
                 <span className="text-xs text-slate-500 font-medium hidden sm:block">নিত্য প্রয়োজনীয় পণ্যের মূল্য তদারকি</span>
