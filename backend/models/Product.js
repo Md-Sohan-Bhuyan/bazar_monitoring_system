@@ -17,6 +17,6 @@ const productSchema = new mongoose.Schema({
   priceHistory: [priceHistorySchema]
 }, { timestamps: true });
 
-const Product = mongoose.model('Product', productSchema);
+const Product = mongoose.model('Product', productSchema, 'Products');
 
 export default Product;

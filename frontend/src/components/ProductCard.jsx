@@ -5,7 +5,8 @@ import { FaMapMarkerAlt, FaCalendarAlt, FaStore, FaArrowRight, FaArrowDown, FaAr
 
 const ProductCard = ({ product }) => {
   // Simulate price trend
-  const isPriceDown = product.id % 2 === 0;
+  // Simulate price trend based on id
+  const isPriceDown = product.id ? product.id.toString().charCodeAt(product.id.toString().length - 1) % 2 === 0 : true;
 
   return (
     <div className="official-card overflow-hidden group hover:border-primary/30 transition-colors">
