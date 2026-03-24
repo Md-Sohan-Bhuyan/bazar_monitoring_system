@@ -1,6 +1,6 @@
 // pages/SearchPage.jsx
 import React, { useState } from 'react';
-import { FaSearch, FaFilter, FaShoppingBasket } from 'react-icons/fa';
+import { FaSearch, FaFilter, FaShoppingBasket, FaMapMarkerAlt, FaTimes } from 'react-icons/fa';
 import { motion, AnimatePresence } from 'framer-motion';
 import ProductCard from '../components/ProductCard';
 
@@ -8,111 +8,122 @@ const SearchPage = () => {
   const [searchTerm, setSearchTerm] = useState('');
   const [filterOpen, setFilterOpen] = useState(false);
   const [selectedLocation, setSelectedLocation] = useState('');
+  const [products, setProducts] = useState([]);
+  const [loading, setLoading] = useState(true);
 
-  // Sample data
-  const allProducts = [
-    { id: 1, name: 'চাল (মিনিকেট)', price: 60, location: 'কাওরান বাজার', date: '১৫ জানুয়ারি', shop: '১০ নং দোকান' },
-    { id: 2, name: 'চাল (নাজিরশাইল)', price: 85, location: 'মিরপুর-১', date: '১৫ জানুয়ারি', shop: '৫ নং দোকান' },
-    { id: 3, name: 'ডাল (মসুর)', price: 120, location: 'শ্যামবাজার', date: '১৪ জানুয়ারি', shop: '১২ নং দোকান' },
-    { id: 4, name: 'ডাল (মুগ)', price: 150, location: 'কারওয়ান বাজার', date: '১৪ জানুয়ারি', shop: '৮ নং দোকান' },
-    { id: 5, name: 'আলু', price: 35, location: 'মিরপুর-১০', date: '১৫ জানুয়ারি', shop: '১৫ নং দোকান' },
-    { id: 6, name: 'পেঁয়াজ', price: 45, location: 'যাত্রাবাড়ী', date: '১৫ জানুয়ারি', shop: '২০ নং দোকান' },
-  ];
+  const locations = ['কাওরান বাজার', 'মিরপুর-১', 'শ্যামবাজার', 'কারওয়ান বাজার', 'মিরপুর-১০', 'যাত্রাবাড়ী আড়ৎ'];
 
-  const locations = ['কাওরান বাজার', 'মিরপুর-১', 'শ্যামবাজার', 'কারওয়ান বাজার', 'মিরপুর-১০', 'যাত্রাবাড়ী'];
+  useEffect(() => {
+    const fetchProducts = async () => {
+      setLoading(true);
+      try {
+        const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000/api';
+        let url = `${API_URL}/products?`;
+        if (searchTerm) url += `search=${searchTerm}&`;
+        if (selectedLocation) url += `location=${selectedLocation}`;
+        
+        const res = await fetch(url);
+        if (res.ok) {
+           const data = await res.json();
+           setProducts(data);
+        }
+      } catch (error) {
+        console.error("Error fetching products", error);
+      } finally {
+        setLoading(false);
+      }
+    };
+    
+    // Add a small debounce for search
+    const delayDebounceFn = setTimeout(() => {
+      fetchProducts();
+    }, 400);
 
-  const filteredProducts = allProducts.filter(product => {
-    const matchesSearch = product.name.toLowerCase().includes(searchTerm.toLowerCase());
-    const matchesLocation = !selectedLocation || product.location === selectedLocation;
-    return matchesSearch && matchesLocation;
-  });
+    return () => clearTimeout(delayDebounceFn);
+  }, [searchTerm, selectedLocation]);
 
   return (
-    <div className="space-y-8 max-w-7xl mx-auto">
-      {/* Search Header - Premium Gradient Banner */}
-      <motion.div
-        initial={{ opacity: 0, y: -20 }}
-        animate={{ opacity: 1, y: 0 }}
-        className="relative overflow-hidden rounded-3xl bg-gradient-to-r from-primary to-indigo-600 p-8 md:p-12 text-center text-white shadow-2xl"
-      >
-        <div className="absolute top-0 right-0 w-64 h-64 bg-white opacity-5 rounded-full blur-3xl translate-x-1/2 -translate-y-1/2"></div>
-        <div className="absolute bottom-0 left-0 w-48 h-48 bg-secondary opacity-20 rounded-full blur-2xl -translate-x-1/2 translate-y-1/2"></div>
+    <div className="space-y-6 max-w-7xl mx-auto pb-12">
+      {/* Search Header - Official Banner */}
+      <div className="bg-white border text-center border-slate-200 rounded-lg shadow-sm overflow-hidden mt-6">
+        <div className="bg-primary px-8 py-6 text-white text-left flex flex-col md:flex-row justify-between items-center">
+           <div>
+             <h1 className="text-3xl font-bold tracking-tight mb-2">পণ্য অনুসন্ধান</h1>
+             <p className="text-primary-content/80">সরকারি নির্ধারিত মূল্য ও আপনার নিকটস্থ বাজারের শ্রেষ্ঠ দাম যাচাই করুন</p>
+           </div>
+           <FaSearch className="text-6xl text-white/20 hidden md:block" />
+        </div>
         
-        <div className="relative z-10 max-w-3xl mx-auto space-y-6">
-          <motion.div 
-            initial={{ scale: 0.8, opacity: 0 }}
-             animate={{ scale: 1, opacity: 1 }}
-             transition={{ delay: 0.2 }}
-             className="w-20 h-20 bg-white/20 backdrop-blur-md rounded-2xl mx-auto flex items-center justify-center shadow-lg border border-white/30 rotate-3"
-          >
-            <FaSearch className="text-4xl text-white" />
-          </motion.div>
-          <h1 className="text-4xl md:text-5xl font-extrabold tracking-tight">পণ্য খুঁজুন</h1>
-          <p className="text-white/80 text-lg">সরকারি নির্ধারিত মূল্য দেখুন এবং আপনার নিকটস্থ বাজারের সেরা দামে সাশ্রয়ী বাজার খুঁজুন।</p>
-          
+        <div className="p-6 md:p-8 bg-slate-50 border-t border-slate-200 text-left">
           {/* Main Search Bar */}
-          <div className="flex flex-col md:flex-row gap-3 mt-8 relative max-w-2xl mx-auto">
-            <div className="relative flex-1 group">
-              <div className="absolute inset-y-0 left-0 pl-5 flex items-center pointer-events-none">
-                <FaSearch className="text-primary/50 group-focus-within:text-primary transition-colors text-xl" />
+          <div className="flex flex-col md:flex-row gap-4 relative max-w-4xl">
+            <div className="relative flex-1">
+              <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
+                <FaSearch className="text-slate-400 text-lg" />
               </div>
               <input
                 type="text"
                 placeholder="পণ্যের নাম লিখুন (যেমন: চাল, ডাল, আলু)..."
-                className="w-full pl-14 pr-6 py-4 rounded-full text-neutral bg-white shadow-xl focus:outline-none focus:ring-4 focus:ring-secondary/50 transition-all text-lg placeholder:text-neutral/40"
+                className="w-full pl-12 pr-4 py-3.5 rounded-md border border-slate-300 bg-white shadow-sm focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary transition-all text-base text-slate-700"
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
               />
+              {searchTerm && (
+                <button 
+                  onClick={() => setSearchTerm('')}
+                  className="absolute inset-y-0 right-0 pr-4 flex items-center text-slate-400 hover:text-slate-600 focus:outline-none"
+                >
+                  <FaTimes />
+                </button>
+              )}
             </div>
             <button
               onClick={() => setFilterOpen(!filterOpen)}
-              className={`btn ${filterOpen ? 'bg-secondary text-neutral border-none' : 'bg-white/20 text-white border-white/30 hover:bg-white/30'} backdrop-blur-md btn-lg rounded-full px-8 gap-3 shadow-xl transition-all h-auto py-4`}
+              className={`btn px-6 gap-2 rounded-md ${filterOpen ? 'bg-slate-800 text-white hover:bg-slate-700' : 'bg-white text-slate-700 border border-slate-300 hover:bg-slate-50 hover:border-slate-400'} shadow-sm text-base h-auto py-3.5 whitespace-nowrap`}
             >
-              <FaFilter /> {filterOpen ? 'ফিল্টার বন্ধ' : 'ফিল্টার'}
+              <FaFilter /> {filterOpen ? 'ফিল্টার বন্ধ' : 'অতিরিক্ত ফিল্টার'}
             </button>
           </div>
         </div>
-      </motion.div>
+      </div>
 
-      {/* Filter Panel - Glassmorphism */}
+      {/* Filter Panel */}
       <AnimatePresence>
         {filterOpen && (
           <motion.div
-            initial={{ opacity: 0, height: 0, y: -20 }}
-            animate={{ opacity: 1, height: 'auto', y: 0 }}
-            exit={{ opacity: 0, height: 0, y: -20 }}
+            initial={{ opacity: 0, height: 0 }}
+            animate={{ opacity: 1, height: 'auto' }}
+            exit={{ opacity: 0, height: 0 }}
             className="overflow-hidden"
           >
-            <div className="card glass-effect border-none shadow-xl">
-              <div className="card-body">
-                <h3 className="font-bold flex items-center gap-2 text-lg text-primary mb-2">
-                  <FaMapMarkerAlt /> বাজার নির্বাচন করুন
-                </h3>
-                <div className="flex flex-wrap gap-3">
+            <div className="official-card p-6 border-l-4 border-l-primary">
+              <h3 className="font-bold flex items-center gap-2 text-base text-slate-700 mb-4 pb-2 border-b border-slate-100">
+                <FaMapMarkerAlt className="text-primary" /> বাজার নির্বাচন করুন
+              </h3>
+              <div className="flex flex-wrap gap-2">
+                <button
+                  onClick={() => setSelectedLocation('')}
+                  className={`px-4 py-2 rounded border text-sm font-medium transition-colors ${
+                    !selectedLocation 
+                      ? 'bg-primary border-primary text-white shadow-sm' 
+                      : 'bg-white border-slate-300 text-slate-600 hover:bg-slate-50'
+                  }`}
+                >
+                  সব বাজার
+                </button>
+                {locations.map(loc => (
                   <button
-                    onClick={() => setSelectedLocation('')}
-                    className={`px-5 py-2.5 rounded-full font-medium transition-all duration-300 ${
-                      !selectedLocation 
-                        ? 'bg-primary text-white shadow-md shadow-primary/30 transform scale-105' 
-                        : 'bg-base-200 text-neutral hover:bg-base-300 pointer-events-auto'
+                    key={loc}
+                    onClick={() => setSelectedLocation(loc)}
+                    className={`px-4 py-2 rounded border text-sm font-medium transition-colors ${
+                      selectedLocation === loc 
+                        ? 'bg-slate-800 border-slate-800 text-white shadow-sm' 
+                        : 'bg-white border-slate-300 text-slate-600 hover:bg-slate-50'
                     }`}
                   >
-                    সব বাজার
+                    {loc}
                   </button>
-                  {locations.map(loc => (
-                    <button
-                      key={loc}
-                      onClick={() => setSelectedLocation(loc)}
-                      className={`px-5 py-2.5 rounded-full font-medium transition-all duration-300 ${
-                        selectedLocation === loc 
-                          ? 'bg-secondary text-neutral shadow-md shadow-secondary/30 transform scale-105' 
-                          : 'bg-white text-neutral border border-base-300 hover:border-primary/30 hover:bg-base-50'
-                      }`}
-                    >
-                      {loc}
-                    </button>
-                  ))}
-                </div>
+                ))}
               </div>
             </div>
           </motion.div>
@@ -120,59 +131,49 @@ const SearchPage = () => {
       </AnimatePresence>
 
       {/* Search Results Header */}
-      <div className="flex items-center gap-3 pb-2 border-b border-base-300">
-        <FaShoppingBasket className="text-2xl text-primary" />
-        <h2 className="text-2xl font-bold">
-          {filteredProducts.length > 0 
-             ? <><span className="text-secondary">{filteredProducts.length}</span> টি পণ্য পাওয়া গেছে</>
+      <div className="flex items-center justify-between py-2 border-b-2 border-slate-200 mt-8 mb-6">
+        <h2 className="text-xl inline-flex items-center gap-2 font-bold text-slate-800">
+          <FaShoppingBasket className="text-primary" />
+          {products.length > 0 
+             ? <>অনুসন্ধানের ফলাফল: <span className="text-primary">{products.length}</span> টি পণ্য</>
              : 'কোন পণ্য পাওয়া যায়নি'}
         </h2>
+        {selectedLocation && (
+          <span className="text-sm bg-slate-100 px-3 py-1 border border-slate-200 rounded text-slate-600">
+            ফিল্টার: {selectedLocation}
+          </span>
+        )}
       </div>
 
       {/* Search Results Grid */}
       <div className="min-h-[400px]">
-        <AnimatePresence mode="popLayout">
-          {filteredProducts.length > 0 ? (
-            <motion.div
-              layout
-              className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8 pt-4 pb-12"
+        {loading ? (
+          <div className="flex justify-center items-center py-20">
+             <div className="w-12 h-12 border-4 border-slate-200 border-t-primary rounded-full animate-spin"></div>
+          </div>
+        ) : products.length > 0 ? (
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {products.map((product) => (
+              <ProductCard key={product._id} product={product} />
+            ))}
+          </div>
+        ) : (
+          <div className="flex flex-col items-center justify-center py-16 text-center bg-white border border-slate-200 rounded-lg shadow-sm">
+            <div className="w-16 h-16 bg-slate-100 rounded-full flex items-center justify-center text-3xl mb-4">
+              <FaSearch className="text-slate-300" />
+            </div>
+            <h3 className="text-xl font-bold text-slate-700 mb-2">কোন পণ্য পাওয়া যায়নি</h3>
+            <p className="text-slate-500 max-w-md">
+              আপনার অনুসন্ধানের সাথে মিলে এমন কোন পণ্য সিস্টেমে নেই। অনুগ্রহ করে ভিন্ন নামে বা অন্য বাজার নির্বাচন করে আবার চেষ্টা করুন।
+            </p>
+            <button 
+              onClick={() => { setSearchTerm(''); setSelectedLocation(''); }}
+              className="btn btn-primary mt-6 rounded px-6"
             >
-              {filteredProducts.map((product, index) => (
-                <motion.div
-                  key={product.id}
-                  layout
-                  initial={{ opacity: 0, scale: 0.8, y: 20 }}
-                  animate={{ opacity: 1, scale: 1, y: 0 }}
-                  exit={{ opacity: 0, scale: 0.8, y: -20 }}
-                  transition={{ duration: 0.4, type: "spring", bounce: 0.3 }}
-                >
-                  <ProductCard product={product} />
-                </motion.div>
-              ))}
-            </motion.div>
-          ) : (
-            <motion.div
-              initial={{ opacity: 0, scale: 0.9 }}
-              animate={{ opacity: 1, scale: 1 }}
-              exit={{ opacity: 0 }}
-              className="flex flex-col items-center justify-center py-20 text-center bg-base-100 rounded-3xl shadow-sm border border-base-200"
-            >
-              <div className="w-24 h-24 bg-base-200 rounded-full flex items-center justify-center text-4xl mb-6">
-                😕
-              </div>
-              <h3 className="text-2xl font-bold text-neutral mb-2">কোন পণ্য পাওয়া যায়নি</h3>
-              <p className="text-neutral/60 max-w-md">
-                আপনার অনুসন্ধানের সাথে মিলে এমন কোন পণ্য পাওয়া যায়নি। অনুগ্রহ করে ভিন্ন নামে বা অন্য বাজার নির্বাচন করে আবার চেষ্টা করুন।
-              </p>
-              <button 
-                onClick={() => { setSearchTerm(''); setSelectedLocation(''); }}
-                className="btn btn-outline btn-primary mt-6 rounded-full px-8"
-              >
-                অনুসন্ধান পরিষ্কার করুন
-              </button>
-            </motion.div>
-          )}
-        </AnimatePresence>
+              অনুসন্ধান পরিষ্কার করুন
+            </button>
+          </div>
+        )}
       </div>
     </div>
   );

@@ -1,6 +1,5 @@
 // pages/LocationsPage.jsx
 import React from 'react';
-import { motion } from 'framer-motion';
 import { FaMapMarkerAlt, FaStore, FaArrowRight, FaMap } from 'react-icons/fa';
 import { Link } from 'react-router-dom';
 
@@ -18,136 +17,120 @@ const LocationsPage = () => {
 
   const getPriceIndexStyles = (status) => {
     switch(status) {
-      case 'critical': return { badge: 'bg-error/10 text-error border-error/20', bar: 'bg-error' };
-      case 'warning': return { badge: 'bg-warning/10 text-warning border-warning/20', bar: 'bg-warning' };
-      case 'success': return { badge: 'bg-success/10 text-success border-success/20', bar: 'bg-success' };
-      default: return { badge: 'bg-base-200 text-neutral', bar: 'bg-neutral' };
+      case 'critical': return { bg: 'bg-error', text: 'text-error', border: 'border-error' };
+      case 'warning': return { bg: 'bg-warning', text: 'text-warning', border: 'border-warning' };
+      case 'success': return { bg: 'bg-success', text: 'text-success', border: 'border-success' };
+      default: return { bg: 'bg-slate-400', text: 'text-slate-500', border: 'border-slate-300' };
     }
   };
 
-  const containerVariants = {
-    hidden: { opacity: 0 },
-    show: { opacity: 1, transition: { staggerChildren: 0.1 } }
-  };
-
   return (
-    <div className="space-y-10 max-w-7xl mx-auto pb-12">
+    <div className="space-y-8 max-w-7xl mx-auto pb-12 mt-6">
       {/* Header Section */}
-      <motion.div
-        initial={{ opacity: 0, y: -20 }}
-        animate={{ opacity: 1, y: 0 }}
-        className="text-center max-w-2xl mx-auto mt-4"
-      >
-        <div className="inline-flex items-center justify-center p-4 bg-primary/10 rounded-full mb-4">
-          <FaMap className="text-4xl text-primary" />
+      <div className="flex flex-col md:flex-row justify-between items-start md:items-end border-b-2 border-slate-200 pb-4 mb-8">
+        <div>
+          <h1 className="text-3xl font-extrabold text-slate-800 tracking-tight flex items-center gap-3">
+             <FaMap className="text-primary" /> বাজার সমূহ
+          </h1>
+          <p className="text-slate-500 text-base mt-2">আপনার এলাকার বাজারের তালিকা ও বর্তমান মূল্য সূচক পর্যবেক্ষণ করুন।</p>
         </div>
-        <h1 className="text-4xl md:text-5xl font-extrabold text-neutral tracking-tight mb-4">বাজার সমূহ</h1>
-        <p className="text-neutral/70 text-lg">আপনার এলাকার বাজারের তালিকা দেখুন এবং বর্তমান মূল্যের সার্বিক অবস্থা সম্পর্কে জানুন।</p>
-      </motion.div>
+        <div className="flex gap-2 mt-4 md:mt-0">
+          <select className="select select-bordered select-sm bg-white">
+            <option>সব এলাকা</option>
+            <option>তেজগাঁও</option>
+            <option>মিরপুর</option>
+            <option>পুরান ঢাকা</option>
+          </select>
+        </div>
+      </div>
 
       {/* Grid of Locations */}
-      <motion.div 
-        variants={containerVariants}
-        initial="hidden"
-        animate="show"
-        className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6"
-      >
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
         {locations.map((location, index) => {
           const styles = getPriceIndexStyles(location.status);
           
           return (
-            <motion.div
+            <div
               key={index}
-              variants={{
-                hidden: { opacity: 0, y: 20 },
-                show: { opacity: 1, y: 0 }
-              }}
-              whileHover={{ y: -8 }}
-              className="card bg-base-100 shadow-xl border border-base-200 hover:shadow-2xl transition-all duration-300 group"
+              className="official-card hover:border-primary/40 group flex flex-col h-full"
             >
-              <div className="card-body p-6">
+              <div className="p-5 flex-1">
                 <div className="flex items-start justify-between mb-2">
                   <div className="flex items-center gap-3">
-                    <div className="p-3 bg-primary/10 text-primary rounded-xl group-hover:bg-primary group-hover:text-white transition-colors duration-300">
-                      <FaMapMarkerAlt className="text-lg" />
+                    <div className="p-2.5 bg-slate-100 text-slate-500 rounded border border-slate-200 group-hover:bg-primary group-hover:text-white group-hover:border-primary transition-colors">
+                      <FaMapMarkerAlt />
                     </div>
                     <div>
-                      <h2 className="card-title text-lg font-bold line-clamp-1" title={location.name}>{location.name}</h2>
-                      <p className="text-sm text-neutral/60">{location.area}</p>
+                      <h2 className="font-bold text-lg text-slate-800 line-clamp-1" title={location.name}>{location.name}</h2>
+                      <p className="text-sm text-slate-500 font-medium">{location.area}</p>
                     </div>
                   </div>
                 </div>
 
-                <div className="divider my-2 opacity-50"></div>
+                <div className="h-px w-full bg-slate-100 my-4"></div>
                 
                 <div className="space-y-4">
-                  <div className="flex justify-between items-center">
-                    <div className="flex items-center gap-2 text-neutral/80">
-                      <FaStore className="text-secondary" />
-                      <span className="font-medium">{location.products} টি পণ্য</span>
+                  <div className="flex justify-between items-center text-sm border border-slate-200 rounded p-2 bg-slate-50">
+                    <div className="flex items-center gap-2 text-slate-600 font-medium">
+                      <FaStore className="text-slate-400" />
+                      <span>{location.products} টি পণ্য</span>
                     </div>
-                    <div className={`badge border ${styles.badge} font-bold py-3`}>
+                    <div className={`font-bold px-2 py-0.5 rounded text-xs border ${styles.text} ${styles.border} bg-white`}>
                       মূল্য: {location.priceIndex}
                     </div>
                   </div>
 
                   {/* Price Index Bar */}
                   <div>
-                    <div className="flex justify-between text-xs mb-1 text-neutral/60 font-medium">
-                      <span>মূল্য সূচক লেভেল</span>
+                    <div className="flex justify-between text-xs mb-1.5 text-slate-600 font-medium font-sans">
+                      <span>বাজার মূল্য সূচক</span>
                       <span>{location.trend}%</span>
                     </div>
-                    <div className="w-full h-2 bg-base-200 rounded-full overflow-hidden">
-                      <motion.div 
-                        initial={{ width: 0 }}
-                        animate={{ width: `${location.trend}%` }}
-                        transition={{ duration: 1, delay: 0.5 + (index * 0.1) }}
-                        className={`h-full ${styles.bar}`}
-                      ></motion.div>
+                    <div className="w-full h-1.5 bg-slate-200 rounded-full overflow-hidden">
+                      <div 
+                        className={`h-full ${styles.bg}`}
+                        style={{ width: `${location.trend}%` }}
+                      ></div>
                     </div>
                   </div>
                 </div>
-
-                <div className="card-actions mt-6">
-                  <Link 
-                    to={`/search?location=${location.name}`}
-                    className="btn btn-outline hover:btn-primary w-full gap-2 rounded-xl group-hover:border-primary group-hover:text-primary transition-all"
-                  >
-                    পণ্যের তালিকা দেখুন <FaArrowRight className="group-hover:translate-x-1 transition-transform" />
-                  </Link>
-                </div>
               </div>
-            </motion.div>
+
+              <div className="p-4 bg-slate-50 border-t border-slate-100 mt-auto">
+                <Link 
+                  to={`/search?location=${location.name}`}
+                  className="btn btn-sm w-full bg-white text-primary border-slate-300 hover:bg-slate-100 hover:border-primary shadow-sm gap-2"
+                >
+                  বিস্তারিত তথ্য <FaArrowRight />
+                </Link>
+              </div>
+            </div>
           );
         })}
-      </motion.div>
+      </div>
 
-      {/* Map Placeholder - Premium Glass Look */}
-      <motion.div
-        initial={{ opacity: 0, y: 30 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
-        transition={{ delay: 0.2 }}
-        className="card relative overflow-hidden mt-12 shadow-2xl rounded-3xl border border-primary/20"
-      >
-        <div className="absolute inset-0 bg-gradient-to-r from-blue-900 to-indigo-900 opacity-90"></div>
-        {/* Placeholder map grid pattern */}
-        <div className="absolute inset-0" style={{ backgroundImage: 'radial-gradient(circle at 2px 2px, rgba(255,255,255,0.15) 1px, transparent 0)', backgroundSize: '24px 24px' }}></div>
-        
-        <div className="card-body relative z-10 py-16 text-center text-white flex flex-col items-center justify-center">
-          <div className="w-20 h-20 bg-white/10 backdrop-blur-md rounded-full flex items-center justify-center mb-6 shadow-[0_0_30px_rgba(255,255,255,0.2)] border border-white/20 relative">
-            <div className="absolute inset-0 rounded-full border border-white/50 animate-ping opacity-75"></div>
-            <FaMapMarkerAlt className="text-4xl text-secondary" />
+      {/* Map Placeholder - Official Box */}
+      <div className="mt-12 official-card border-none bg-[#1e293b] text-white overflow-hidden flex flex-col md:flex-row">
+        <div className="p-8 md:p-12 md:w-3/5">
+          <div className="flex items-center gap-3 mb-4">
+             <span className="bg-primary px-3 py-1 rounded text-xs font-bold uppercase tracking-wide">আসন্ন বৈশিষ্ট্য</span>
           </div>
-          <h2 className="text-3xl lg:text-4xl font-extrabold mb-4">ইন্টারেক্টিভ ম্যাপ শীঘ্রই আসছে</h2>
-          <p className="text-white/80 max-w-xl mx-auto text-lg leading-relaxed mb-8">
-            পরবর্তী আপডেটে আমরা লাইভ ম্যাপ যুক্ত করছি, যেখানে আপনি এক ক্লিকেই আপনার আশেপাশের সব বাজারের রিয়েল-টাইম মূল্য তালিকা দেখতে পারবেন।
+          <h2 className="text-2xl md:text-3xl font-bold mb-4">ইন্টারেক্টিভ বাজার ম্যাপ</h2>
+          <p className="text-slate-300 max-w-xl text-lg leading-relaxed mb-6">
+            ভোক্তা অধিকার সংরক্ষণ অধিদপ্তরের পরবর্তী আপডেটে লাইভ ম্যাপ যুক্ত হচ্ছে, যেখানে আপনি এক নজরে আপনার আশেপাশের সব বাজারের রিয়েল-টাইম মূল্য তালিকা দেখতে পারবেন।
           </p>
-          <button className="btn btn-secondary rounded-full px-8 shadow-lg shadow-secondary/30 text-neutral font-bold tracking-wide">
+          <button className="btn btn-primary border-none hover:bg-primary/90 rounded text-white shadow-sm font-semibold">
              বিজ্ঞপ্তি পেতে সাবস্ক্রাইব করুন
           </button>
         </div>
-      </motion.div>
+        <div className="md:w-2/5 p-8 bg-slate-800 flex items-center justify-center border-l border-slate-700 min-h-[250px] relative">
+           <div className="absolute inset-0 opacity-20" style={{ backgroundImage: 'radial-gradient(#94a3b8 1px, transparent 1px)', backgroundSize: '20px 20px' }}></div>
+           <div className="flex flex-col items-center z-10 text-slate-400">
+             <FaMapMarkerAlt className="text-6xl mb-4 text-slate-500" />
+             <span className="font-semibold tracking-wider uppercase text-sm">ম্যাপ এলাকা</span>
+           </div>
+        </div>
+      </div>
     </div>
   );
 };

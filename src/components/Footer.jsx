@@ -1,39 +1,35 @@
 // components/Footer.jsx
 import React from 'react';
-import { FaFacebook, FaTwitter, FaInstagram, FaYoutube, FaMapMarkerAlt, FaEnvelope, FaPhoneAlt } from 'react-icons/fa';
-import { motion } from 'framer-motion';
+import { FaFacebook, FaTwitter, FaYoutube, FaMapMarkerAlt, FaEnvelope, FaPhoneAlt } from 'react-icons/fa';
 
 const Footer = () => {
   return (
-    <footer className="bg-gradient-to-b from-base-200 to-base-300 text-base-content border-t border-base-300">
+    <footer className="bg-[#1e293b] text-slate-300 border-t-4 border-primary">
       <div className="container mx-auto px-4 lg:px-8 py-12">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-12">
           {/* About Section */}
           <div className="space-y-4">
-            <div className="flex items-center space-x-3 mb-6">
-              <div className="w-10 h-10 bg-primary text-white rounded-xl flex items-center justify-center shadow-lg transform rotate-3 hover:rotate-0 transition-transform">
-                <span className="font-bold text-2xl">বি</span>
-              </div>
-              <span className="font-bold text-2xl tracking-wide bg-clip-text text-transparent bg-gradient-to-r from-primary to-secondary">
+            <div className="flex flex-col space-y-2 mb-4">
+              <span className="font-bold text-2xl text-white tracking-tight">
                 বাজার মনিটর
               </span>
+              <span className="text-sm font-medium text-slate-400">গণপ্রজাতন্ত্রী বাংলাদেশ সরকার</span>
             </div>
-            <p className="text-sm opacity-80 leading-relaxed text-justify">
-              সরকারি মূল্য তদারকি সিস্টেম - নিত্যপ্রয়োজনীয় দ্রব্যের সঠিক মূল্য নিশ্চিত করতে এবং বাজারের সিন্ডিকেট রুখতে আমাদের এই ডিজিটাল উদ্যোগ।
+            <p className="text-sm leading-relaxed text-slate-400">
+              নিত্যপ্রয়োজনীয় দ্রব্যের সঠিক ও ন্যায্য মূল্য নিশ্চিত করতে এবং বাজারের সিন্ডিকেট রুখতে জাতীয় ভোক্তা-অধিকার সংরক্ষণ অধিদপ্তরের একটি ডিজিটাল উদ্যোগ।
             </p>
           </div>
 
           {/* Quick Links */}
           <div>
-            <h3 className="font-bold text-lg mb-6 relative inline-block">
-              দ্রুত লিংক
-              <span className="absolute -bottom-2 left-0 w-1/2 h-1 bg-primary rounded-full"></span>
+            <h3 className="font-bold text-lg text-white mb-6 uppercase tracking-wider text-sm">
+              গুরুত্বপূর্ণ লিংক
             </h3>
             <ul className="space-y-3">
-              {['আমাদের সম্পর্কে', 'যোগাযোগ', 'গোপনীয়তা নীতি', 'শর্তাবলী'].map((link, idx) => (
+              {['মন্ত্রণালয় এর ওয়েবসাইট', 'ভোক্তা অধিকার সংরক্ষণ', 'জাতীয় তথ্য বাতায়ন', 'গোপনীয়তা নীতি'].map((link, idx) => (
                 <li key={idx}>
-                  <a href="#" className="flex items-center space-x-2 text-sm opacity-80 hover:opacity-100 hover:text-primary transition-colors hover:translate-x-2 duration-300">
-                    <span className="text-primary/50 text-xs">▶</span>
+                  <a href="#" className="flex items-center space-x-2 text-sm text-slate-400 hover:text-white transition-colors">
+                    <span className="text-primary text-xs">▶</span>
                     <span>{link}</span>
                   </a>
                 </li>
@@ -43,36 +39,35 @@ const Footer = () => {
 
           {/* Contact */}
           <div>
-             <h3 className="font-bold text-lg mb-6 relative inline-block">
+             <h3 className="font-bold text-lg text-white mb-6 uppercase tracking-wider text-sm">
               যোগাযোগ
-              <span className="absolute -bottom-2 left-0 w-1/2 h-1 bg-secondary rounded-full"></span>
             </h3>
             <ul className="space-y-4">
-              <li className="flex items-start space-x-3 text-sm opacity-80 group">
-                <div className="p-2 bg-primary/10 rounded-lg text-primary group-hover:bg-primary group-hover:text-white transition-colors">
+              <li className="flex items-start space-x-3 text-sm">
+                <div className="p-2 bg-slate-800 rounded text-slate-400 shrink-0">
                   <FaPhoneAlt />
                 </div>
                 <div className="flex flex-col">
-                  <span className="font-medium">১৬৪৩০</span>
-                  <span className="text-xs opacity-70">জাতীয় হেল্পলাইন (টোল ফ্রি)</span>
+                  <span className="font-bold text-white">১৬৪৩০</span>
+                  <span className="text-xs text-slate-500">জাতীয় ভোক্তা অভিযোগ কেন্দ্র</span>
                 </div>
               </li>
-              <li className="flex items-start space-x-3 text-sm opacity-80 group">
-                <div className="p-2 bg-secondary/10 rounded-lg text-secondary group-hover:bg-secondary group-hover:text-white transition-colors">
+              <li className="flex items-start space-x-3 text-sm">
+                <div className="p-2 bg-slate-800 rounded text-slate-400 shrink-0">
                   <FaEnvelope />
                 </div>
                 <div className="flex flex-col">
-                  <span className="font-medium break-all">info@bazarmonitor.gov.bd</span>
-                  <span className="text-xs opacity-70">ইমেইল ঠিকানা</span>
+                  <span className="font-medium text-slate-300">nccc@dncrp.gov.bd</span>
+                  <span className="text-xs text-slate-500">ইমেইল ঠিকানা</span>
                 </div>
               </li>
-              <li className="flex items-start space-x-3 text-sm opacity-80 group">
-                <div className="p-2 bg-accent/10 rounded-lg text-accent group-hover:bg-accent group-hover:text-white transition-colors">
+              <li className="flex items-start space-x-3 text-sm">
+                <div className="p-2 bg-slate-800 rounded text-slate-400 shrink-0">
                   <FaMapMarkerAlt />
                 </div>
                 <div className="flex flex-col">
-                  <span className="font-medium">মতিঝিল, ঢাকা-১০০০</span>
-                  <span className="text-xs opacity-70">প্রধান কার্যালয়</span>
+                  <span className="font-medium text-slate-300">১ কারওয়ান বাজার, টিসিবি ভবন</span>
+                  <span className="text-xs text-slate-500">ঢাকা-১২১৫, বাংলাদেশ</span>
                 </div>
               </li>
             </ul>
@@ -80,41 +75,37 @@ const Footer = () => {
 
           {/* Social Links & Newsletter */}
           <div>
-            <h3 className="font-bold text-lg mb-6 relative inline-block">
+            <h3 className="font-bold text-lg text-white mb-6 uppercase tracking-wider text-sm">
               যুক্ত থাকুন
-              <span className="absolute -bottom-2 left-0 w-1/2 h-1 bg-accent rounded-full"></span>
             </h3>
-            <p className="text-sm opacity-80 mb-4">সর্বশেষ আপডেট পেতে নিউজলেটারে সাবস্ক্রাইব করুন</p>
+            <p className="text-sm text-slate-400 mb-4">বাজারের সর্বশেষ আপডেট পেতে সাবস্ক্রাইব করুন</p>
             <div className="flex mb-6">
-              <input type="email" placeholder="আপনার ইমেইল..." className="input input-bordered input-sm w-full rounded-r-none focus:outline-none focus:ring-1 focus:ring-primary" />
-              <button className="btn btn-primary btn-sm rounded-l-none">যুক্ত হোন</button>
+              <input type="email" placeholder="আপনার ইমেইল..." className="px-3 py-2 w-full text-sm rounded-l bg-slate-800 border-slate-700 text-white focus:outline-none focus:border-primary border" />
+              <button className="bg-primary hover:bg-primary/90 text-white px-4 py-2 rounded-r text-sm font-medium transition-colors">যুক্ত হোন</button>
             </div>
             
-            <div className="flex space-x-4">
-              <motion.a whileHover={{ scale: 1.1, y: -3 }} href="#" className="w-10 h-10 rounded-full bg-base-100 flex items-center justify-center text-xl text-blue-600 shadow-md hover:shadow-lg transition-shadow">
+            <div className="flex space-x-3">
+              <a href="#" className="w-9 h-9 rounded bg-slate-800 flex items-center justify-center text-slate-400 hover:text-white hover:bg-[#1877f2] transition-colors">
                 <FaFacebook />
-              </motion.a>
-              <motion.a whileHover={{ scale: 1.1, y: -3 }} href="#" className="w-10 h-10 rounded-full bg-base-100 flex items-center justify-center text-xl text-sky-500 shadow-md hover:shadow-lg transition-shadow">
+              </a>
+              <a href="#" className="w-9 h-9 rounded bg-slate-800 flex items-center justify-center text-slate-400 hover:text-white hover:bg-[#1da1f2] transition-colors">
                 <FaTwitter />
-              </motion.a>
-              <motion.a whileHover={{ scale: 1.1, y: -3 }} href="#" className="w-10 h-10 rounded-full bg-base-100 flex items-center justify-center text-xl text-pink-600 shadow-md hover:shadow-lg transition-shadow">
-                <FaInstagram />
-              </motion.a>
-              <motion.a whileHover={{ scale: 1.1, y: -3 }} href="#" className="w-10 h-10 rounded-full bg-base-100 flex items-center justify-center text-xl text-red-600 shadow-md hover:shadow-lg transition-shadow">
+              </a>
+              <a href="#" className="w-9 h-9 rounded bg-slate-800 flex items-center justify-center text-slate-400 hover:text-white hover:bg-[#ff0000] transition-colors">
                 <FaYoutube />
-              </motion.a>
+              </a>
             </div>
           </div>
         </div>
 
-        <div className="divider mt-12 mb-6"></div>
+        <div className="h-px bg-slate-800 mt-12 mb-6"></div>
         
-        <div className="flex flex-col md:flex-row justify-between items-center text-sm opacity-70">
-          <p>&copy; {new Date().getFullYear()} বাজার মনিটর সিস্টেম। সর্বস্বত্ব সংরক্ষিত।</p>
-          <p className="mt-2 md:mt-0 flex items-center space-x-1">
+        <div className="flex flex-col md:flex-row justify-between items-center text-xs text-slate-500">
+          <p>&copy; {new Date().getFullYear()} গণপ্রজাতন্ত্রী বাংলাদেশ সরকার। সর্বস্বত্ব সংরক্ষিত।</p>
+          <div className="mt-4 md:mt-0 flex items-center space-x-2">
             <span>কারিগরি সহায়তায়:</span>
-            <span className="font-bold text-primary">আইসিটি বিভাগ</span>
-          </p>
+            <span className="font-bold text-slate-400">তথ্য ও যোগাযোগ প্রযুক্তি বিভাগ</span>
+          </div>
         </div>
       </div>
     </footer>
